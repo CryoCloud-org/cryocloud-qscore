@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cryocloud-qscore"
+version = "0.1.0"
+description = "Per-atom Q-score calculation for cryo-EM map-to-model fit assessment"
+readme = "README.md"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Gydo van Zundert", email = "gydo@cryocloud.io" },
+]
+keywords = ["cryo-EM", "Q-score", "structural biology", "map-to-model"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "gemmi>=0.6.5",
+    "mrcfile>=1.4.3",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "tqdm>=4.60",
+]
+
+[project.urls]
+Homepage = "https://github.com/CryoCloud-org/cryocloud-qscore"
+Repository = "https://github.com/CryoCloud-org/cryocloud-qscore"
+Issues = "https://github.com/CryoCloud-org/cryocloud-qscore/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[tool.ruff]
+src = ["src"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[project.scripts]
+calculate-qscores = "qscore.qscore:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qscore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
